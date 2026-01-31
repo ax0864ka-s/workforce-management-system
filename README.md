@@ -18,7 +18,7 @@ The **Workforce Management System** is a distributed software application design
 
 ## Acknowledgments & Learning Outcomes
 
-This project was developed as the final group assignment for the course **INFC20: Advanced Database Systems** at the School of Economics and Management, Lund University.
+While the project is in my own profile it was developed togheter with 2 peers with shared responsibilite as the final group assignment for the course **INFC20: Advanced Database Systems** at the School of Economics and Management, Lund University. 
 
 The course and this project focused on the practical implementation of advanced relational database concepts, including:
 
