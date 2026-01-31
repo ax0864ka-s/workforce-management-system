@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.TimeStampingProgram.Pages.WorkShiftsPage"
+             xmlns:converters="clr-namespace:Informatics.TimeStampingProgram.Converters"
+             Title="{Binding Title}">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+            <converters:StringNullBoolToBoolConverter x:Key="StringNullBoolToBoolConverter"/>
+            <converters:StringNullToBoolConverter x:Key="StringNullToBoolConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid
+            RowDefinitions="Auto, *, Auto"
+            Padding="125, 0, 125, 0">
+            <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Spacing="5">
+                <Button Text="&lt;" FontSize="25" Padding="0" Command="{Binding PreviousShiftCommand}" IsEnabled="{Binding PreviousShiftAvailable}"
+                        IsVisible="{Binding CurrentWorkShift.Number, Converter={StaticResource StringNullToBoolConverter}}"/>
+                <Button Text="&gt;" FontSize="25" Padding="0" Command="{Binding NextShiftCommand}" IsEnabled="{Binding NextShiftAvailable}"
+                        IsVisible="{Binding CurrentWorkShift.Number, Converter={StaticResource StringNullToBoolConverter}}"/>
+            </HorizontalStackLayout>
+            <VerticalStackLayout
+                HorizontalOptions="Fill"
+                Grid.Row="1">
+                <Label
+                    Text="Shift number"
+                    FontSize="20"/>
+                <Entry
+                    Text="{Binding CurrentWorkShift.Number}"
+                    FontSize="20"
+                    Placeholder="Auto generated"
+                    Margin="0, 0, 0, 10"
+                    IsReadOnly="True"/>
+                <Label
+                    Text="Location"
+                    FontSize="20"/>
+                <Entry
+                    Text="{Binding CurrentWorkShift.Location}"
+                    FontSize="20"
+                    IsReadOnly="{Binding IsAdmin, Converter={StaticResource InverseBoolConverter}}"
+                    Placeholder="None"
+                    Margin="0, 0, 0, 10"/>
+                <Label
+                    Text="Start date"
+                    FontSize="20"/>
+                <DatePicker
+                    Date="{Binding CurrentStartDate, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                    FontSize="20"
+                    IsEnabled="{Binding IsAdmin}"
+                    Margin="0, 0, 0, 10"/>
+                <Label
+                    Text="Start time"
+                    FontSize="20"/>
+                <TimePicker
+                    Time="{Binding CurrentStartTime, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                    FontSize="20"
+                    Format="HH:mm"
+                    IsEnabled="{Binding IsAdmin}"
+                    Margin="0, 0, 0, 10"/>
+                <Label
+                    Text="End date"
+                    FontSize="20"/>
+                <DatePicker
+                    Date="{Binding CurrentEndDate, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                    FontSize="20"
+                    IsEnabled="{Binding IsAdmin}"
+                    Margin="0, 0, 0, 10"/>
+                <Label
+                    Text="End time"
+                    FontSize="20"/>
+                <TimePicker
+                    Time="{Binding CurrentEndTime, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                    FontSize="20"
+                    IsEnabled="{Binding IsAdmin}"
+                    Format="HH:mm"/>
+            </VerticalStackLayout>
+            <HorizontalStackLayout Grid.Row="2" HorizontalOptions="End" Padding="20, 0, 20, 0"
+                                   Margin="0, 0, 0, 8" Spacing="5">
+                <Button Text="Delete" FontSize="25" Command="{Binding DeleteShiftCommand}">
+                    <Button.IsVisible>
+                        <MultiBinding Converter="{StaticResource StringNullBoolToBoolConverter}">
+                            <Binding Path="CurrentWorkShift.Number" />
+                            <Binding Path="IsAdmin" />
+                        </MultiBinding>
+                    </Button.IsVisible>
+                </Button>
+                <Button Text="Save" FontSize="25" Command="{Binding SaveShiftCommand}"
+                        IsVisible="{Binding IsAdmin}"/>
+            </HorizontalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

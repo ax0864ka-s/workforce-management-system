@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.TimeStampingProgram.Pages.WorkRecordsPage"
+             xmlns:converters="clr-namespace:Informatics.TimeStampingProgram.Converters"
+             Title="{Binding Title}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+            <converters:StringNullBoolToBoolConverter x:Key="StringNullBoolToBoolConverter"/>
+            <converters:StringNullToBoolConverter x:Key="StringNullToBoolConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid
+            RowDefinitions="Auto, *, Auto"
+            Padding="125, 0, 125, 0">
+
+            <!-- Navigation buttons -->
+            <HorizontalStackLayout
+                Grid.Row="0"
+                HorizontalOptions="End"
+                Spacing="5">
+                <Button
+                    Text="&lt;"
+                    FontSize="25"
+                    Padding="0"
+                    Command="{Binding PreviousRecordCommand}"
+                    IsEnabled="{Binding PreviousRecordAvailable}"
+                    IsVisible="{Binding CurrentWorkRecord.Number, Converter={StaticResource StringNullToBoolConverter}}"/>
+                <Button
+                    Text="&gt;"
+                    FontSize="25"
+                    Padding="0"
+                    Command="{Binding NextRecordCommand}"
+                    IsEnabled="{Binding NextRecordAvailable}"
+                    IsVisible="{Binding CurrentWorkRecord.Number, Converter={StaticResource StringNullToBoolConverter}}"/>
+            </HorizontalStackLayout>
+
+            <!-- Main content -->
+            <VerticalStackLayout
+                HorizontalOptions="Fill"
+                Grid.Row="1"
+                Spacing="10">
+                <Label
+                    Text="Record number"
+                    FontSize="20"/>
+                <Entry
+                    Text="{Binding CurrentWorkRecord.Number}"
+                    FontSize="20"
+                    Placeholder="Auto generated"
+                    Margin="0, 0, 0, 10"
+                    IsReadOnly="True"/>
+                <Label
+                    Text="Clock-in Date"
+                    FontSize="20"/>
+                <DatePicker
+                    Date="{Binding CurrentInDate, Mode=TwoWay}"
+                    IsEnabled="{Binding IsAdmin}"
+                    TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                    FontSize="20"/>
+
+                <Label
+                    Text="Clock-in Time"
+                    FontSize="20"/>
+                <TimePicker
+                    Time="{Binding CurrentInTime, Mode=TwoWay}"
+                    IsEnabled="{Binding IsAdmin}"
+                    Format="HH:mm"
+                    TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                    FontSize="20"/>
+
+                <Label
+                    Text="Clock-out Date"
+                    FontSize="20"/>
+                <DatePicker
+                    Date="{Binding CurrentOutDate, Mode=TwoWay}"
+                    IsEnabled="{Binding IsAdmin}"
+                    TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                    FontSize="20"/>
+
+                <Label
+                    Text="Clock-out Time"
+                    FontSize="20"/>
+                <TimePicker
+                    Time="{Binding CurrentOutTime, Mode=TwoWay}"
+                    IsEnabled="{Binding IsAdmin}"
+                    Format="HH:mm"
+                    TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                    FontSize="20"/>
+
+            </VerticalStackLayout>
+
+            <!-- Action buttons -->
+            <HorizontalStackLayout
+                Grid.Row="2"
+                HorizontalOptions="End"
+                Padding="20,0,20,0"
+                Margin="0,0,0,8"
+                Spacing="5">
+                <Button
+                    Text="Delete"
+                    FontSize="25"
+                    Command="{Binding DeleteRecordCommand}">
+                    <Button.IsVisible>
+                        <MultiBinding Converter="{StaticResource StringNullBoolToBoolConverter}">
+                            <Binding Path="CurrentWorkRecord.Number"/>
+                            <Binding Path="IsAdmin"/>
+                        </MultiBinding>
+                    </Button.IsVisible>
+                </Button>
+
+                <Button
+                    Text="Save"
+                    FontSize="25"
+                    Command="{Binding SaveRecordCommand}"
+                    IsVisible="{Binding IsAdmin}"/>
+            </HorizontalStackLayout>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,1555 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.TimeStampingProgram.Pages.EmployeeCalendarPage"
+             xmlns:converters="clr-namespace:Informatics.TimeStampingProgram.Converters"
+             Title="{Binding Title}">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:RecordCollectionDayConverter x:Key="RecordCollectionDayConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid HorizontalOptions="Fill"
+                RowDefinitions="Auto, *"
+                ColumnDefinitions="Auto, *, Auto">
+            <HorizontalStackLayout Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="10, 0, 0, 0"
+                    Spacing="6">
+                <Picker FontSize="22"
+                        ItemsSource="{Binding Months}"
+                        SelectedIndex="{Binding CurrentMonth}"/>
+                <Picker FontSize="22"
+                        ItemsSource="{Binding Years}"
+                        SelectedItem="{Binding CurrentYear}"/>
+                <Button FontSize="22"
+                        Text="Today"
+                        Command="{Binding GetCurrentDateCommand}"
+                        Margin="14, 0, 0, 0"
+                        BackgroundColor="{AppThemeBinding Light='White', Dark='Black'}"
+                        BorderColor="LightGray"
+                        BorderWidth="1"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}"/>
+            </HorizontalStackLayout>
+
+            <Button Grid.Row="1"
+                    Grid.Column="0"
+                    Text="&lt;"
+                    FontSize="40"
+                    Margin="10, 15, 0, 40"
+                    Command="{Binding DecreaseMonthCommand}"/>
+
+            <Button Grid.Row="1"
+                    Grid.Column="2"
+                    Text="&gt;"
+                    FontSize="40"
+                    Margin="0, 15, 10, 40"
+                    Command="{Binding IncreaseMonthCommand}"/>
+
+            <Grid
+                ColumnDefinitions="*, *, *, *, *, *, *"
+                RowDefinitions="*, *, *, *, *"
+                Grid.Column="1"
+                Grid.Row="1"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill"
+                ColumnSpacing="8"
+                RowSpacing="8"
+                Padding="10, 15, 10, 40">
+
+                <!-- Day 1 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="0"
+                        Grid.Row="0"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="1"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="1"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="1"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=1}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="1"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=1}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="1"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 2 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="1"
+                        Grid.Row="0"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="2"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="2"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="2"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=2}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="2"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=2}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="2"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+
+                <!-- Day 3 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="2"
+                        Grid.Row="0"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="3"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="3"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="3"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=3}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="3"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=3}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="3"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 4 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="3"
+                        Grid.Row="0"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="4"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="4"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="4"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=4}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="4"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=4}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="4"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 5 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="4"
+                        Grid.Row="0"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="5"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="5"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="5"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=5}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="5"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=5}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="5"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 6 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="5"
+                        Grid.Row="0"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="6"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="6"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="6"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=6}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="6"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=6}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="6"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 7 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="6"
+                        Grid.Row="0"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="7"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="7"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="7"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=7}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="7"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=7}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="7"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 8 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="0"
+                        Grid.Row="1"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="8"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="8"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="8"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=8}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="8"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=8}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="8"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 9 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="1"
+                        Grid.Row="1"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="9"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="9"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="9"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=9}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="9"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=9}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="9"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 10 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="2"
+                        Grid.Row="1"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="10"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="10"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="10"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=10}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="10"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=10}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="10"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 11 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="3"
+                        Grid.Row="1"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="11"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="11"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="11"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=11}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="11"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=11}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="11"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 12 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="4"
+                        Grid.Row="1"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="12"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="12"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="12"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=12}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="12"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=12}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="12"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 13 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="5"
+                        Grid.Row="1"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="13"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="13"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="13"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=13}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="13"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=13}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="13"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 14 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="6"
+                        Grid.Row="1"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="14"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="14"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="14"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=14}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="14"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=14}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="14"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 15 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="0"
+                        Grid.Row="2"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="15"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="15"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="15"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=15}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="15"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=15}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="15"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 16 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="1"
+                        Grid.Row="2"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="16"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="16"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="16"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=16}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="16"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=16}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="16"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 17 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="2"
+                        Grid.Row="2"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="17"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="17"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="17"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=17}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="17"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=17}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="17"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 18 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="3"
+                        Grid.Row="2"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="18"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="18"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="18"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=18}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="18"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=18}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="18"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 19 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="4"
+                        Grid.Row="2"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="19"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="19"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="19"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=19}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="19"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=19}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="19"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 20 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="5"
+                        Grid.Row="2"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="20"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="20"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="20"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=20}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="20"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=20}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="20"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+
+                <!-- Day 21 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="6"
+                        Grid.Row="2"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="21"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="21"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="21"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=21}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="21"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=21}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="21"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 22 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="0"
+                        Grid.Row="3"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="22"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="22"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="22"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=22}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="22"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=22}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="22"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 23 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="1"
+                        Grid.Row="3"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="23"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="23"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="23"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=23}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="23"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=23}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="23"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 24 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="2"
+                        Grid.Row="3"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="24"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="24"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="24"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=24}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="24"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=24}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="24"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 25 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="3"
+                        Grid.Row="3"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="25"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="25"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="25"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=25}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="25"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=25}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="25"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 26 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="4"
+                        Grid.Row="3"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="26"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="26"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="26"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=26}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="26"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=26}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="26"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 27 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="5"
+                        Grid.Row="3"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="27"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="27"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="27"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=27}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="27"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=27}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="27"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 28 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="6"
+                        Grid.Row="3"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="28"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="28"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="28"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=28}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="28"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=28}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="28"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 29 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="0"
+                        Grid.Row="4"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="29"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="29"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="29"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=29}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="29"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=29}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="29"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 30 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="1"
+                        Grid.Row="4"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="30"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="30"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="30"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=30}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="30"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=30}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="30"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Day 31 -->
+                <Border StrokeShape="RoundRectangle 8,8,8,8"
+                        Grid.Column="2"
+                        Grid.Row="4"
+                        BackgroundColor="{AppThemeBinding Light='#512bd4', Dark='#1C1C1C'}">
+                    <Grid>
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                    CommandParameter="31"/>
+                        </Grid.GestureRecognizers>
+                        <!-- Main content -->
+                        <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                Text="31"
+                                FontSize="46"
+                                Margin="5, 0, 0, 7">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CreateWorkShiftForDayCommand}"
+                                        CommandParameter="31"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <HorizontalStackLayout Spacing="4"
+                                Margin="0, 0, 4, 7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End">
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="R"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkRecords, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=31}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkRecordsForDayCommand}"
+                                            CommandParameter="31"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label TextColor="{AppThemeBinding Light='White', Dark='Black'}"
+                                    Text="S"
+                                    FontSize="22"
+                                   IsVisible="{Binding WorkShifts, Converter={StaticResource RecordCollectionDayConverter}, ConverterParameter=31}"
+                                   TextDecorations="Underline">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ShowWorkShiftsForDayCommand}"
+                                            CommandParameter="31"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </Border>
+
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentPage>

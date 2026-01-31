@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.TimeStampingProgram.Pages.EmployeeDetailsPage"
+             xmlns:converters="clr-namespace:Informatics.TimeStampingProgram.Converters"
+             Title="{Binding Title, TargetNullValue='Employee Details'}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:StringNullToBoolConverter x:Key="StringNullToBoolConverter"/>
+            <converters:StringNullBoolToBoolConverter x:Key="StringNullBoolToBoolConverter"/>
+            <converters:IntZeroToBoolConverter x:Key="IntZeroToBoolConverter"/>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid
+            RowDefinitions="*, Auto">
+            <VerticalStackLayout
+                HorizontalOptions="Fill"
+                Padding="125, 0, 125, 0"
+                Grid.Row="0">
+                <Label
+                    Text="Employee number"
+                    FontSize="20"/>
+                <Entry
+                    Text="{Binding Employee.Number}"
+                    FontSize="20"
+                    IsReadOnly="True"
+                    Placeholder="Auto generated"/>
+
+                <Label
+                    Text="Name"
+                    FontSize="20"/>
+                <Entry
+                    Text="{Binding Employee.Name}"
+                    FontSize="20"
+                    IsReadOnly="{Binding IsAdmin, Converter={StaticResource InverseBoolConverter}}"/>
+                <Label
+                    Text="Hourly Rate"
+                    FontSize="20"/>
+                <Entry
+                    Text="{Binding Employee.HourlyRate}"
+                    FontSize="20"
+                    IsReadOnly="{Binding IsAdmin, Converter={StaticResource InverseBoolConverter}}"/>
+                <Label
+                    Text="Coming Salary"
+                    FontSize="20"
+                    IsVisible="{Binding Employee.EmployeeID, Converter={StaticResource IntZeroToBoolConverter}}"/>
+                <Entry
+                    Text="{Binding ComingSalary}"
+                    FontSize="20"
+                    IsReadOnly="True"
+                    IsVisible="{Binding Employee.EmployeeID, Converter={StaticResource IntZeroToBoolConverter}}"/>
+
+                <HorizontalStackLayout Spacing="20"
+                                       Margin="0,15,0,0"
+                                       HorizontalOptions="Center">
+                    <Button Text="Clock In"
+                            FontSize="24"
+                            Padding="25, 0, 25, 0"
+                            Command="{Binding ClockInCommand}"
+                            IsEnabled="{Binding CanClockIn}"
+                            IsVisible="{Binding IsAdmin, Converter={StaticResource InverseBoolConverter}}"/>
+
+                    <Button Text="Clock Out"
+                            FontSize="24"
+                            Command="{Binding ClockOutCommand}"
+                            IsEnabled="{Binding CanClockOut}"
+                            IsVisible="{Binding IsAdmin, Converter={StaticResource InverseBoolConverter}}"/>
+                </HorizontalStackLayout>
+                
+                <Label
+                    Text="Upcoming Shifts"
+                    FontSize="20"
+                    Margin="0,20,0,0"
+                    IsVisible="{Binding IsAdmin, Converter={StaticResource InverseBoolConverter}}"/>
+                <CollectionView
+                    ItemsSource="{Binding UpcomingShifts}"
+                    IsVisible="{Binding IsAdmin, Converter={StaticResource InverseBoolConverter}}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <StackLayout Orientation="Horizontal" Padding="5">
+                                <Label Text="{Binding StartTime, StringFormat='{}{0:MMM dd, HH:mm}'}" FontSize="18"/>
+                                <Label Text=" - " FontSize="18"/>
+                                <Label Text="{Binding EndTime, StringFormat='{}{0:MMM dd, HH:mm}'}" FontSize="18"/>
+                            </StackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView>
+                        <Label Text="No upcoming shifts" FontSize="16" HorizontalOptions="Start" Padding="5" FontAttributes="Italic"/>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+            </VerticalStackLayout>
+            <Grid
+                ColumnDefinitions="*, *"
+                HorizontalOptions="Fill"
+                Padding="125, 0, 125, 30"
+                Grid.Row="1">
+                <Button
+                    Text="Calendar"
+                    FontSize="26"
+                    Margin="0, 10, 0, 0"
+                    Padding="15, 10, 15, 10"
+                    HorizontalOptions="Start"
+                    Grid.Column="0"
+                    IsVisible="{Binding Employee.Number, Converter={StaticResource StringNullToBoolConverter}}"
+                    Command="{Binding OpenCalendarCommand}"
+                    CommandParameter="{Binding Employee.Number}"/>
+                <HorizontalStackLayout
+                    Spacing="10"
+                    HorizontalOptions="End"
+                    Grid.Column="1">
+                    <Button
+                        Text="Delete"
+                        FontSize="26"
+                        Margin="0, 10, 0, 0"
+                        Padding="15, 10, 15, 10"
+                        Command="{Binding DeleteEmployeeCommand}">
+                        <Button.IsVisible>
+                            <MultiBinding Converter="{StaticResource StringNullBoolToBoolConverter}">
+                                <Binding Path="Employee.Number"/>
+                                <Binding Path="IsAdmin"/>
+                            </MultiBinding>
+                        </Button.IsVisible>
+                    </Button>
+                    <Button
+                        Text="Save changes"
+                        FontSize="26"
+                        Margin="0, 10, 0, 0"
+                        Padding="15, 10, 15, 10"
+                        Command="{Binding SaveEmployeeCommand}"
+                        IsVisible="{Binding IsAdmin}"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentPage>

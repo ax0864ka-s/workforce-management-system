@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Informatics.TimeStampingProgram.Pages.EmployeesPage"
+             Title="All employees">
+
+    <ScrollView>
+        <Grid RowDefinitions="*, Auto" VerticalOptions="Fill" Padding="25, 0, 25, 20">
+            <VerticalStackLayout Grid.Row="0">
+                <Grid ColumnDefinitions="*, *, *">
+                    <Label Text="Emp. Number" Grid.Column="0" HorizontalOptions="Start" Margin="0,0,10,0" FontSize="18" FontAttributes="Bold"/>
+                    <Label Text="Name" Grid.Column="1" HorizontalOptions="Center" FontSize="18" FontAttributes="Bold"/>
+                    <Label Text="Hourly Rate" Grid.Column="2" HorizontalOptions="End" FontSize="18" FontAttributes="Bold"/>
+                </Grid>
+                <CollectionView ItemsSource="{Binding Employees}"
+                            x:Name="EmployeesList"
+                            Grid.Row="0">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10" ColumnDefinitions="*, *, *">
+                                <Label Text="{Binding Number}" FontSize="16" Grid.Column="0" Margin="0,0,10,0" HorizontalOptions="Start"/>
+
+                                <Label Text="{Binding Name}" FontSize="16" Grid.Column="1" HorizontalOptions="Center"/>
+
+                                <Label Text="{Binding HourlyRate}" FontSize="16" Grid.Column="2" HorizontalOptions="End"/>
+
+                                <!-- Tap gesture to select employee -->
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding BindingContext.SelectEmployeeCommand, Source={x:Reference EmployeesList}}" 
+                                                      CommandParameter="{Binding Number}"/>
+                                </Grid.GestureRecognizers>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+            <Button
+                Text="Add new"
+                FontSize="26"
+                Padding="15, 10, 15, 10"
+                HorizontalOptions="Start"
+                VerticalOptions="End"
+                Command="{Binding AddEmployeeCommand}"
+                IsVisible="{Binding IsAdmin}"
+                Grid.Row="1"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>
